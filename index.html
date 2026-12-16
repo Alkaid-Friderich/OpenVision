@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="iris.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="film/cover.jpg">
-<link rel="stylesheet" href="screen.css?v=2">
-<script defer src="theatre.js?v=2"></script>
+<link rel="stylesheet" href="screen.css?v=3">
+<script defer src="theatre.js?v=3"></script>
 </head>
 <body>
 <header>
@@ -54,11 +54,16 @@
   </div>
  </section>
  <p id="error" hidden role="alert"><span data-id="error">Unable to load the player.</span> <a href="film/here-with-you.mp4?v=2" data-id="direct">Open MP4</a></p>
+ <p id="format-notice" hidden role="status"></p>
  <div class="toolbar">
   <div class="label"><span data-id="chapters">Chapters</span><small>09</small></div>
   <div class="actions">
-   <button id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l6-5M8 8l-3.5 3.5A5 5 0 0 0 12 19l3-3m1-1 3.5-3.5A5 5 0 0 0 12 4L9 7"/></svg><span data-id="share" aria-live="polite">Copy link</span></button>
-   <a id="save" href="film/here-with-you.mp4?v=2" download="OpenVision-Here-With-You-HD.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-id="download">Download HD</span></a>
+   <button id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l6-5M8 8l-3.5 3.5A5 5 0 0 0 12 19l3-3m1-1 3.5-3.5A5 5 0 0 0 12 4L9 7"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg><span data-id="share" aria-live="polite">Copy link</span></button>
+   <select id="quality" hidden aria-label="Quality">
+    <option value="hd">HD</option>
+    <option value="4k">4K</option>
+   </select>
+   <a id="save" href="film/here-with-you.mp4?v=2" download="OpenVision-Rime-HD.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-id="download">Download HD</span></a>
    <div class="arrows" hidden>
     <button id="back" aria-label="Previous chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <button id="next" aria-label="Next chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -74,6 +79,10 @@
 </main>
 <footer>
  <span>OpenVision</span>
+ <div class="masters">
+   <a href="film/here-with-you.mp4?v=2" download="OpenVision-Rime-HD.mp4">HD · H.264 · 94.7 MB ↓</a>
+   <a href="film/here-with-you-4k.mp4?v=1" download="OpenVision-Rime-4K-AV1.mp4">4K · AV1 · 92.2 MB ↓</a>
+ </div>
  <div><a href="film/en.vtt?v=2" download="Here-With-You.en.vtt" lang="en">English · VTT</a><a href="film/zh.vtt?v=2" download="Here-With-You.zh.vtt" lang="zh">简体中文 · VTT</a><a href="film/ja.vtt?v=2" download="Here-With-You.ja.vtt" lang="ja">日本語 · VTT</a><a href="film/ko.vtt?v=2" download="Here-With-You.ko.vtt" lang="ko">한국어 · VTT</a><a href="film/fr.vtt?v=2" download="Here-With-You.fr.vtt" lang="fr">Français · VTT</a><a href="film/it.vtt?v=2" download="Here-With-You.it.vtt" lang="it">Italiano · VTT</a></div>
 </footer>
 </body></html>

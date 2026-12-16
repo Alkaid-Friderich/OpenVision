@@ -90,6 +90,7 @@ function arrows(){
  one('#next').disabled=rail.scrollLeft+rail.clientWidth>rail.scrollWidth-3;
 }
 function watch(t){
+ lastPlayhead=t;intentToPlay=true;
  intro.hidden=true;
  stage.classList.add('watching');
  one('#error').hidden=true;
@@ -97,7 +98,7 @@ function watch(t){
  if(t>0||film.ended||film.currentTime>0)film.currentTime=t;
  const playing=film.play();
  if(playing)playing.catch(err=>{
-  if(err.name==='NotSupportedError' || film.error)one('#error').hidden=false;
+  if(film.error && !reloading)one('#error').hidden=false;
  });
  mark(t);
 }
@@ -105,6 +106,9 @@ times.forEach((t,i)=>{
  const b=document.createElement('button');b.className='chapter';
  b.innerHTML='<span class="shot"><img width="480" height="204" alt="" src="film/scenes/'+(i+1)+'.jpg?v=2"><time>'+stamp(t)+'</time></span><span class="name"></span>';
  b.addEventListener('click',()=>{
+  cue=t;
+  history.replaceState(null,'',location.pathname+location.search+(t?'#t='+t:''));
+  cueCard();
   watch(t);
   if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:'start',behavior:motion()});
  });
@@ -123,6 +127,7 @@ function setLanguage(){
  locale.hidden=false;
  locale.setAttribute('aria-label',languageNames[lang]);
  film.setAttribute('aria-label',t.title);
+ labelEdition();
  for(const tr of film.textTracks)tr.mode=(!zh && tr.language===lang)?'showing':'disabled';
 }
 one('#locale').addEventListener('change',event=>{
@@ -137,11 +142,73 @@ one('#next').onclick=()=>rail.scrollBy({left:rail.clientWidth*.82,behavior:motio
 rail.addEventListener('scroll',arrows,{passive:true});
 window.addEventListener('resize',arrows);
 intro.addEventListener('click',()=>watch(cue));
-film.addEventListener('timeupdate',()=>mark(film.currentTime));
-film.addEventListener('error',()=>one('#error').hidden=false);
-film.querySelector('source').addEventListener('error',()=>one('#error').hidden=false);
+const settings={
+ en:['Quality','Download','Full HD · H.264','4K · AV1','Playing in HD because this device could not open the 4K version.'],
+ zh:['清晰度','下载','高清 · H.264','4K · AV1','此设备无法打开 4K 版，已切回高清播放。'],
+ ja:['画質','保存','フル HD · H.264','4K · AV1','この端末では 4K を開けないため、HD に切り替えました。'],
+ ko:['화질','다운로드','HD · H.264','4K · AV1','이 기기에서는 4K를 열 수 없어 HD로 전환했습니다.'],
+ it:['Qualità','Scarica','Full HD · H.264','4K · AV1','Il dispositivo non ha aperto la versione in 4K. Riproduzione in HD.'],
+ fr:['Qualité','Télécharger','Full HD · H.264','4K · AV1','La vidéo 4K ne s’ouvre pas sur cet appareil. Lecture en HD.']
+};
+const fileHD='film/here-with-you.mp4?v=2',fileUHD='film/here-with-you-4k.mp4?v=1';
+const source=one('#film source');
+const qualityMenu=one('#quality');
+const canUHD=!!film.canPlayType('video/mp4; codecs="av01.0.12M.10, mp4a.40.2"');
+let resolution='hd',lastPlayhead=0,reloading=false,fallback=false,intentToPlay=false;
+function labelEdition(){
+ const ui=settings[lang],uhd=resolution==='4k';
+ qualityMenu.value=resolution;
+ qualityMenu.setAttribute('aria-label',ui[0]);
+ qualityMenu.title=ui[uhd?3:2];
+ one('#save').href=uhd?fileUHD:fileHD;
+ one('#save').download='OpenVision-Rime-'+(uhd?'4K-AV1':'HD')+'.mp4';
+ one('#save').title=ui[1]+' · '+one('.masters a:'+(uhd?'last':'first')+'-child').textContent.replace(' ↓','');
+ one('[data-id="download"]').textContent=qualityMenu.hidden?copy[lang].download:ui[1]+' '+(uhd?'4K':'HD');
+ one('#format-notice').textContent=fallback?ui[4]:'';
+ one('#format-notice').hidden=!fallback;
+}
+function edition(newResolution, position, resume){
+ if(newResolution==='4k'&&!canUHD){newResolution='hd';fallback=true;}
+ if(resolution===newResolution){labelEdition();return;}
+ const wasPlaying=stage.classList.contains('watching');
+ resolution=newResolution;
+ if(resolution==='4k')q.set('quality','4k');else q.delete('quality');
+ history.replaceState(null,'',location.pathname+(q.size?'?'+q.toString():'')+location.hash);
+ reloading=true;
+ lastPlayhead=position;
+ intentToPlay=resume;
+ source.src=resolution==='4k'?fileUHD:fileHD;
+ film.preload=wasPlaying?'auto':'none';
+ film.load();
+ if(wasPlaying){
+  if(position>0)film.currentTime=position;
+  if(resume)watch(position);
+ }
+ labelEdition();
+}
+function sourceError(){
+ if(resolution!=='4k'){one('#error').hidden=false;return;}
+ fallback=true;
+ qualityMenu.hidden=true;
+ edition('hd',lastPlayhead,intentToPlay);
+}
+qualityMenu.hidden=!canUHD;
+qualityMenu.addEventListener('change',()=>{
+ fallback=false;
+ edition(qualityMenu.value,film.currentTime,!film.paused&&!film.ended);
+});
+film.addEventListener('loadeddata',()=>{reloading=false;});
+film.addEventListener('playing',()=>{intentToPlay=true;});
+film.addEventListener('pause',()=>{if(!reloading)intentToPlay=false;});
+film.addEventListener('timeupdate',()=>{
+ if(!reloading){lastPlayhead=film.currentTime;mark(film.currentTime);}
+});
+film.addEventListener('error',sourceError);
+source.addEventListener('error',sourceError);
 film.addEventListener('ended',()=>{
  intro.hidden=false;film.controls=false;cue=0;cueCard();stage.classList.remove('watching');
+ if(location.hash.startsWith('#t='))history.replaceState(null,'',location.pathname+location.search);
+ mark(0);
 });
 if(navigator.clipboard){
  one('#share').hidden=false;
@@ -149,14 +216,17 @@ if(navigator.clipboard){
   const url=new URL(location.pathname,location.origin);
   url.searchParams.set('lang',lang);
   if(cue)url.hash='t='+cue;
+  if(resolution==='4k')url.searchParams.set('quality','4k');
   try{
    await navigator.clipboard.writeText(url.href);
    const label=one('[data-id="share"]');
    label.textContent=copy[lang].copied;
+   one('#share').classList.add('copied');
    clearTimeout(timeout);
-   timeout=setTimeout(()=>label.textContent=copy[lang].share,1800);
+   timeout=setTimeout(()=>{label.textContent=copy[lang].share;one('#share').classList.remove('copied');},1800);
   }catch{window.prompt(copy[lang].share,url.href)}
  };
 }
+if(q.get('quality')==='4k')edition('4k',0,false);
 setLanguage();intro.hidden=false;film.controls=false;
 mark(cue);arrows();

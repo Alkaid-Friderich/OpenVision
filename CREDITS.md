@@ -4,6 +4,21 @@ An OpenVision concept film. 2 min 39 s, 24 frames per second, stereo sound. The 
 
 OpenVision 愿景短片。全长 2 分 39 秒，每秒 24 帧，双声道。影片通过中文画面文字、音乐和音效叙事，无对白，提供简体中文、英文、日文、韩文、法文与意大利文字幕。
 
+## Playback and downloads · 观看与下载
+
+The player opens in HD. On a device that supports 10-bit AV1, select **4K** for the widescreen version. Switching quality preserves the playhead. The download link follows the selected quality. Select a chapter and copy its link to share that part of the film. Both encodes and all six WebVTT tracks are also linked at the foot of the page.
+
+播放器默认使用高清版。支持 10 位 AV1 的设备可选择 **4K**，切换清晰度会保留播放进度。下载按钮对应当前选择的版本。选中某一章，再点「复制链接」，就可以从这一章开始分享。页面底部也可单独下载两版影片和六种语言的 WebVTT 字幕。
+
+| Picture · 画面 | File · 文件 | Video · 视频 | Audio · 音频 |
+|---|---|---|---|
+| 1920 × 816 | [HD](https://alkaid-friderich.github.io/OpenVision/film/here-with-you.mp4?v=2) | H.264 | AAC 48 kHz |
+| 3840 × 1632 | [4K](https://alkaid-friderich.github.io/OpenVision/film/here-with-you-4k.mp4?v=1) | AV1 10-bit | AAC 48 kHz |
+
+Both versions were encoded from the same 3,815-frame timeline in Rec. 709 SDR. The 4K frame is a 40∶17 cinema crop. Some projected source textures have lower resolution. [SHA-256 checksums](film/SHA256SUMS.txt) are available for both public files.
+
+两个网络版本采用同一条 3,815 帧时间线，均为 Rec. 709 SDR。4K 版保持 40∶17 宽银幕构图。部分投影纹理的原始分辨率低于输出画幅。两版影片的文件校验值见 [SHA-256 清单](film/SHA256SUMS.txt)。
+
 ## Where the images came from · 影像来源
 
 OpenVision's founding vision informed the story. The people, devices, environments and soundtrack were created for this film using generative tools, 3D models, virtual cameras, procedural animation and compositing. All characters are fictional. The film contains no personal recordings. The optical diagrams, simulated viewpoints and robot interfaces illustrate research goals. They provide no measurements of headset performance or evidence of a working product.

@@ -123,3 +123,30 @@ footer{gap:26px}footer div{flex-wrap:wrap;justify-content:flex-end;row-gap:12px}
  .intro.rime{background-image:linear-gradient(0deg,#03060af2,rgba(4,10,18,.65) 35%,transparent 66%),url("film/rime.jpg");background-position:center,66% center}
  .intro.rime .edition{letter-spacing:.025em}
 }
+#quality{font:inherit;background:transparent;border:1px solid #414d55;color:inherit;border-radius:6px;padding:6px 5px;font-size:13px;cursor:pointer}
+#quality option{background:#10181d;color:var(--paper)}
+#quality:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+#format-notice{color:var(--soft);font-size:14px}
+.masters{white-space:nowrap}
+@media(max-width:960px){.actions{gap:13px}.masters{justify-content:flex-start}}
+@media(max-width:660px){.actions{gap:11px}.actions svg{display:none}.label small{display:none}#quality{font-size:12px;padding:5px 2px}}
+@media(max-width:510px){
+ .actions button#share{font-size:0;gap:0;width:29px;justify-content:center}
+ .actions button#share svg{display:block;height:18px;width:18px}
+ .actions button#share [data-id=share]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .actions button#share.copied svg{stroke:var(--aqua)}
+}
+@media(max-width:380px){.actions{gap:8px}#quality{padding:4px 1px}.actions a{font-size:12px}}
+#save{color:var(--aqua);font-weight:550}
+#save:hover{text-decoration:underline;text-underline-offset:4px}
+#share:not(.copied) .tick,#share.copied svg:first-child{display:none}
+#share.copied .tick{color:var(--aqua)}
+footer .masters a{display:inline-flex;align-items:center;min-height:30px}
+@media(max-width:510px){
+ .actions button#share:not(.copied) .tick,.actions button#share.copied svg:first-child{display:none}
+ .actions button#share.copied .tick{display:block}
+}
+@media(max-width:660px){
+ #quality{min-height:32px}#share{min-width:32px}
+ footer .masters{gap:0 18px}
+}
