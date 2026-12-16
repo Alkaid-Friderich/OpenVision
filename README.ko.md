@@ -6,6 +6,10 @@
 
 OpenVision은 신뢰할 수 있는 1인칭 경험 미디어의 캡처, 재생, 비공개 공유, 출처 추적을 위한 오픈 소스 이니셔티브입니다.
 
+[![단편 〈지금, 너와 함께〉 보기 · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=ko)
+
+**[▶ 단편 〈지금, 너와 함께〉 보기](https://alkaid-friderich.github.io/OpenVision/?lang=ko)** · 02:39 · 서로의 동의 아래 시야를 공유하는 미래를 그린 단편입니다. 영상과 소리는 합성으로 제작했습니다.
+
 ## 왜 OpenVision인가요?
 
 오늘날의 미디어는 이미지를 보존할 수 있지만, 개인의 경험을 의미 있게 만드는 관점, 맥락, 신뢰 정보를 잃는 경우가 많습니다. 기록이 하나의 기기, 애플리케이션 또는 계정에 갇히기도 합니다.
