@@ -1,0 +1,88 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--paper:#f8f7f1;--aqua:#a5e9ed;--soft:#a8b1b8;--line:#262c30;background:#080b0d;color:var(--paper);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0 auto;width:min(92%,1410px);font-size:15px}
+body,button{line-height:1.4}
+button,a{font:inherit;background:transparent;color:inherit;cursor:pointer;text-decoration:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+button:disabled{opacity:.3;cursor:default}
+button:not(:disabled):hover,a:hover{color:var(--aqua)}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header,nav,.logo,.project,.toolbar,.label,.actions,.actions a,.actions button,.arrows,footer,footer div,.edition,#start{display:flex;align-items:center}
+header,.toolbar,footer{justify-content:space-between}
+header{height:clamp(70px,8vh,90px)}
+.logo{gap:12px;font-weight:590;font-size:22px;letter-spacing:-.75px}
+.logo img{width:38px}
+nav{gap:28px;font-size:14px}
+nav a{padding:12px 0}
+.project{gap:7px}.project svg{height:16px}
+.stage{width:100%;aspect-ratio:40/17;position:relative;background:#030405;isolation:isolate}
+video{width:100%;height:100%;background:#030405;object-fit:contain;display:block}
+video::cue{font-family:sans-serif;background:rgba(1,5,8,.72);color:white}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(4,7,10,.84),rgba(5,10,15,.64) 22%,transparent 61%),url("film/cover.jpg") center / cover no-repeat;padding:0 6.8%;cursor:pointer}
+.edition{font-size:clamp(10px,.9vw,13px);font-weight:550;letter-spacing:.24em;gap:14px}
+.edition>span:first-child{height:1px;width:36px;background:#ffc386}
+h1,h2{font-family:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:normal;margin:0}
+h1{font-size:clamp(34px,5.45vw,94px);letter-spacing:-.044em;line-height:1.14;text-shadow:0 3px 23px #0006;margin-top:1.35vw}
+:lang(zh) h1{letter-spacing:.1em;font-size:clamp(31px,5.25vw,88px)}
+#start{gap:15px;margin-top:3vw;letter-spacing:.01em;font-size:clamp(15px,1.2vw,19px);font-weight:550}
+time,small{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+#start time{font-size:.78em;font-weight:400;letter-spacing:.05em;color:#e6e6e3;padding-left:14px;border-left:1px solid #ffffff70}
+.circle{background:var(--paper);color:#071114;border-radius:50%;display:grid;place-items:center;width:clamp(44px,4.1vw,64px);aspect-ratio:1;transition:transform .2s ease,background .2s ease}
+.circle svg{width:43%;height:43%;stroke:none;fill:currentColor}
+.intro:hover .circle{transform:scale(1.06);background:var(--aqua)}
+.toolbar{padding:20px 0 14px}
+.label{font-size:18px;font-weight:560;gap:9px;letter-spacing:-.02em}
+small{font-size:12px;color:var(--soft);font-weight:400}
+.actions{gap:25px;color:#d3d9dc;font-size:14px}
+.actions button,.actions a{gap:8px;height:44px}
+.arrows{gap:6px;margin-left:7px}
+.arrows button{width:38px;height:38px;justify-content:center;border:1px solid #3f464a;border-radius:50%}
+.reel{--gap:16px;display:flex;gap:var(--gap);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.chapter{flex:0 0 calc((100% - var(--gap)*4)/5);min-width:0;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;padding:1px 0 6px}
+.chapter:focus-visible{outline-offset:-3px}
+.shot{position:relative;width:100%;aspect-ratio:40/17;overflow:hidden;background:#141719}
+.shot img{width:100%;height:100%;display:block;transition:transform .3s ease;object-fit:cover}
+.chapter:hover img{transform:scale(1.045)}
+.chapter[aria-current=true] .shot:after{content:"";height:3px;position:absolute;bottom:0;left:0;right:0;background:var(--aqua)}
+.chapter time{display:block;position:absolute;bottom:9px;left:9px;background:#030608bd;color:#fff;font-size:12px;padding:3px 7px;letter-spacing:.02em}
+.chapter[aria-current=true]{color:var(--aqua)}
+article{border-top:1px solid var(--line);margin:36px 0 0;padding:clamp(30px,4vw,64px) 0}
+h2{font-size:clamp(23px,2.3vw,36px);line-height:1.4}
+article p{max-width:740px;line-height:1.8;color:#c0c8ce;font-size:16px}
+.credit{font-size:14px;color:var(--soft);margin:15px 0 0}
+article a,#error a{text-decoration:underline;text-underline-offset:3px;color:var(--aqua)}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--soft);font-size:13px}
+footer div{gap:24px}
+@media (max-width:960px){
+ .chapter{flex-basis:calc((100% - var(--gap)*2)/3)}
+ .actions{gap:17px}
+ .label{font-size:16px}
+}
+@media (max-width:660px){
+ body{width:auto;margin:0 17px}
+ header{height:63px}.logo{font-size:19px;gap:8px}.logo img{width:32px}
+ nav{gap:21px;font-size:13px}
+ .stage{width:calc(100% + 34px);margin:0 -17px;aspect-ratio:16/9}
+ .stage:not(.watching){aspect-ratio:1.35}
+ .intro{background-position:center,61% center;background-image:linear-gradient(0deg,#04090df7,rgba(5,10,15,.52) 37%,transparent 75%),url("film/cover.jpg");padding:0 22px 25px;justify-content:flex-end}
+ .edition{font-size:9px;gap:10px}.edition>span:first-child{width:23px}
+ h1,:lang(zh) h1{font-size:clamp(29px,8.6vw,48px);margin:10px 0 5px}
+ #start{gap:12px;font-size:14px}
+ .circle{width:41px}
+ .actions{font-size:13px;gap:17px}
+ .actions svg{width:16px}
+ .actions a,.actions button{gap:5px}
+ .toolbar{padding:11px 0 9px}
+ .arrows{display:none}
+ .reel{--gap:12px;margin-right:-17px;padding-right:17px;scroll-padding-right:17px}
+ .chapter{flex-basis:66%;font-size:14px}
+ .label{font-size:15px}article{margin-top:24px}
+ article p{font-size:15px}.credit{font-size:13px}
+ footer{font-size:12px}footer div{gap:12px}
+}
+@media(max-width:374px){.label small{display:none}.actions{gap:11px}.actions svg{display:none}nav{gap:12px}footer{flex-wrap:wrap;gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.credit a{display:inline-block;white-space:nowrap}
