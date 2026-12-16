@@ -8,7 +8,9 @@ OpenVision è un’iniziativa open source dedicata a media esperienziali affidab
 
 [![Guarda Qui, con te · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=it)
 
-**[▶ Guarda *Qui, con te*](https://alkaid-friderich.github.io/OpenVision/?lang=it)** · 02:39 · Un cortometraggio sulla condivisione dello sguardo con il consenso delle persone coinvolte. Immagini e suoni di sintesi.
+**[▶ Guarda *Qui, con te*](https://alkaid-friderich.github.io/OpenVision/?lang=it)** · 02:39 · [Guarda in 4K](https://alkaid-friderich.github.io/OpenVision/?lang=it&quality=4k) · [Scarica in HD](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you.mp4) · [Scarica in 4K](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you-4k.mp4)
+
+Un cortometraggio sulla condivisione dello sguardo con il consenso delle persone coinvolte. Immagini e suoni di sintesi.
 
 ## Perché OpenVision?
 
