@@ -6,6 +6,10 @@
 
 OpenVision 是一个面向可信第一人称体验媒体的开源项目，聚焦采集、回放、私密分享与来源追溯。
 
+[![在线观看《此刻，与你》 · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=zh)
+
+**[▶ 在线观看《此刻，与你》](https://alkaid-friderich.github.io/OpenVision/?lang=zh)** · 02:39 · 一部关于视野共享与机械分身的愿景短片，采用合成影像与声音。
+
 ## 为什么需要 OpenVision？
 
 今天的媒体可以保存图像，却常常丢失让个人体验具有意义的视角、上下文和信任信息。录制内容也可能被锁定在单一设备、应用或账户中。

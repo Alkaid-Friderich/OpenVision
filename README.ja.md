@@ -6,6 +6,10 @@
 
 OpenVision は、信頼できる一人称視点の体験メディア――記録、再生、非公開共有、来歴――のためのオープンソース・イニシアチブです。
 
+[![短編『今、あなたと』を観る · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=ja)
+
+**[▶ 短編『今、あなたと』を観る](https://alkaid-friderich.github.io/OpenVision/?lang=ja)** · 02:39 · 互いの同意のもとで視界を共有する未来を描いたコンセプト映像です。映像と音声は合成されたものです。
+
 ## なぜ OpenVision なのか？
 
 現在のメディアは画像を保存できても、個人の体験に意味を与える視点、文脈、信頼情報を失いがちです。また、記録が一つのデバイス、アプリケーション、アカウントに閉じ込められることもあります。

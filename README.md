@@ -6,6 +6,10 @@
 
 OpenVision is an open-source initiative for trusted first-person experiential media: capture, replay, private sharing, and provenance.
 
+[![Watch Here, With You · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=en)
+
+**[▶ Watch *Here, With You*](https://alkaid-friderich.github.io/OpenVision/?lang=en)** · 02:39 · A concept film about sharing a point of view with permission. Synthetic imagery and sound.
+
 ## Why OpenVision?
 
 Today's media can preserve images while losing the point of view, context, and trust information that make a personal experience meaningful. Recordings may also become locked inside one device, application, or account.
