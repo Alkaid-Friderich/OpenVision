@@ -8,7 +8,9 @@ OpenVision은 신뢰할 수 있는 1인칭 경험 미디어의 캡처, 재생, �
 
 [![단편 〈지금, 너와 함께〉 보기 · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=ko)
 
-**[▶ 단편 〈지금, 너와 함께〉 보기](https://alkaid-friderich.github.io/OpenVision/?lang=ko)** · 02:39 · 서로의 동의 아래 시야를 공유하는 미래를 그린 단편입니다. 영상과 소리는 합성으로 제작했습니다.
+**[▶ 단편 〈지금, 너와 함께〉 보기](https://alkaid-friderich.github.io/OpenVision/?lang=ko)** · 02:39 · [4K로 보기](https://alkaid-friderich.github.io/OpenVision/?lang=ko&quality=4k) · [HD 다운로드](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you.mp4) · [4K 다운로드](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you-4k.mp4)
+
+서로의 동의 아래 시야를 공유하는 미래를 그린 단편입니다. 영상과 소리는 합성으로 제작했습니다.
 
 ## 왜 OpenVision인가요?
 

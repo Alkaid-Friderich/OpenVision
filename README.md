@@ -8,7 +8,9 @@ OpenVision is an open-source initiative for trusted first-person experiential me
 
 [![Watch Here, With You · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=en)
 
-**[▶ Watch *Here, With You*](https://alkaid-friderich.github.io/OpenVision/?lang=en)** · 02:39 · A concept film about sharing a point of view with permission. Synthetic imagery and sound.
+**[▶ Watch *Here, With You*](https://alkaid-friderich.github.io/OpenVision/?lang=en)** · 02:39 · [Watch in 4K](https://alkaid-friderich.github.io/OpenVision/?lang=en&quality=4k) · [Download HD](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you.mp4) · [Download 4K](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you-4k.mp4)
+
+A concept film about sharing a point of view with permission. Synthetic imagery and sound.
 
 ## Why OpenVision?
 

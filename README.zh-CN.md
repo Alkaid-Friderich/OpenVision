@@ -8,7 +8,9 @@ OpenVision 是一个面向可信第一人称体验媒体的开源项目，聚焦
 
 [![在线观看《此刻，与你》 · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=zh)
 
-**[▶ 在线观看《此刻，与你》](https://alkaid-friderich.github.io/OpenVision/?lang=zh)** · 02:39 · 一部关于视野共享与机械分身的愿景短片，采用合成影像与声音。
+**[▶ 在线观看《此刻，与你》](https://alkaid-friderich.github.io/OpenVision/?lang=zh)** · 02:39 · [4K 播放](https://alkaid-friderich.github.io/OpenVision/?lang=zh&quality=4k) · [下载高清版](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you.mp4) · [下载 4K 版](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you-4k.mp4)
+
+一部关于视野共享与机械分身的愿景短片，采用合成影像与声音。
 
 ## 为什么需要 OpenVision？
 

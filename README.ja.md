@@ -8,7 +8,9 @@ OpenVision は、信頼できる一人称視点の体験メディア――記録
 
 [![短編『今、あなたと』を観る · OpenVision](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/poster.jpg)](https://alkaid-friderich.github.io/OpenVision/?lang=ja)
 
-**[▶ 短編『今、あなたと』を観る](https://alkaid-friderich.github.io/OpenVision/?lang=ja)** · 02:39 · 互いの同意のもとで視界を共有する未来を描いたコンセプト映像です。映像と音声は合成されたものです。
+**[▶ 短編『今、あなたと』を観る](https://alkaid-friderich.github.io/OpenVision/?lang=ja)** · 02:39 · [4K で観る](https://alkaid-friderich.github.io/OpenVision/?lang=ja&quality=4k) · [HD 版をダウンロード](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you.mp4) · [4K 版をダウンロード](https://raw.githubusercontent.com/Alkaid-Friderich/OpenVision/gh-pages/film/here-with-you-4k.mp4)
+
+互いの同意のもとで視界を共有する未来を描いたコンセプト映像です。映像と音声は合成されたものです。
 
 ## なぜ OpenVision なのか？
 
