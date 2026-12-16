@@ -19,15 +19,58 @@ const copy={
    synopsis:'雨夜的站台上，小满接受了朋友的邀请。隔着一片大海，她看见日出照亮了他脚下的船头。假如机械分身能去往人类尚未抵达的地方，他们又能一起看见什么？',
    disclosure:'本片采用合成影像与声音，呈现未来技术构想。',credits:'制作与素材署名',direct:'直接打开 MP4',error:'播放器暂时无法加载。',
    names:['一起看海吗？','采集、生成、播放','陪我等车吧','从两双眼睛，到整颗星球','霜，我的机械分身','同一片天空','抬头，就看见家','4.3 光年以外','OpenVision']
+  },
+  ja:{
+   edition:'コンセプト映像',title:'今、あなたと',watch:'本編を再生',chapters:'チャプター',share:'リンクをコピー',download:'HD 保存',
+   copied:'コピーしました',back:'前のチャプター',next:'次のチャプター',
+   story:'「一緒に海を見ない？」',
+   synopsis:'雨の夜、駅のホームにいるシャオマンに、海の上の友人から招待が届く。友人の目を通して、朝日が船首を照らす瞬間が見える。人間がまだ行けない場所まで機械の分身が行けたら、ふたりはどんな景色を一緒に見られるだろう。',
+   disclosure:'合成した映像と音で、未来の技術を描いた作品です。',credits:'制作と素材のクレジット',direct:'MP4 を開く',error:'動画を読み込めませんでした。',
+   names:['一緒に海を見ない？','撮影・生成・再生','一緒に電車を待って','ふたりの目から地球全体へ','機械の分身、リム','同じ空の下','見上げれば地球','4.3光年の彼方','OpenVision']
+  },
+  fr:{
+   edition:'UN FILM CONCEPT',title:'Ici, avec toi',watch:'Voir le film',chapters:'Chapitres',share:'Copier le lien',download:'Télécharger en HD',
+   copied:'Lien copié',back:'Chapitres précédents',next:'Chapitres suivants',
+   story:'« On regarde la mer ensemble ? »',
+   synopsis:'Sur un quai de gare, sous la pluie, Xiaoman accepte une invitation. Par les yeux d’un ami en mer, elle voit le soleil se lever à la proue de son bateau. Que pourraient-ils voir ensemble si un double robotique allait là où les humains ne se sont encore jamais rendus ?',
+   disclosure:'Images et sons de synthèse pour imaginer les technologies de demain.',credits:'Générique et sources',direct:'Ouvrir le MP4',error:'Impossible de charger la vidéo.',
+   names:['Au bord de l’eau','Capturer, générer, restituer','Attends avec moi','Des regards partagés','Rime, mon double robotique','Sous le même ciel','Regarder la Terre','À 4,3 années-lumière','OpenVision']
+  },
+  it:{
+   edition:'UN CORTOMETRAGGIO',title:'Qui, con te',watch:'Guarda il film',chapters:'Capitoli',share:'Copia link',download:'Scarica in HD',
+   copied:'Link copiato',back:'Capitoli precedenti',next:'Capitoli successivi',
+   story:'«Guardiamo il mare insieme?»',
+   synopsis:'Su una banchina sotto la pioggia, Xiaoman accetta un invito. Attraverso gli occhi di un amico in mare, vede l’alba illuminare la prua della barca. Che cosa potrebbero vedere insieme se un avatar robotico si spingesse dove nessun essere umano è ancora arrivato?',
+   disclosure:'Immagini e suoni di sintesi per immaginare la tecnologia di domani.',credits:'Crediti e fonti',direct:'Apri MP4',error:'Impossibile caricare il film.',
+   names:['In riva al mare','Acquisire, generare, riprodurre','Aspetta con me','Sguardi condivisi','Rime, il mio avatar robotico','Sotto lo stesso cielo','Uno sguardo alla Terra','A 4,3 anni luce','OpenVision']
+  },
+  ko:{
+   edition:'콘셉트 단편',title:'지금, 너와 함께',watch:'본편 재생',chapters:'챕터',share:'링크 복사',download:'HD 다운로드',
+   copied:'복사 완료',back:'이전 챕터',next:'다음 챕터',
+   story:'“같이 바다 보러 갈래?”',
+   synopsis:'비 내리는 밤, 기차를 기다리던 샤오만은 바다에 있는 친구의 초대를 받아들인다. 친구의 눈을 통해 아침 햇살이 뱃머리를 비추는 모습을 본다. 로봇 분신이 아직 사람이 가 보지 못한 곳까지 갈 수 있다면, 두 사람은 또 어떤 풍경을 함께 보게 될까?',
+   disclosure:'합성 영상과 소리로 미래의 기술을 그린 작품입니다.',credits:'제작진과 자료 출처',direct:'MP4 열기',error:'동영상을 불러올 수 없습니다.',
+   names:['바닷가에서','촬영, 생성, 재생','같이 기다려 줄래?','시선을 나누다','나의 로봇 분신, 라임','같은 하늘 아래','고개를 들면 보이는 지구','4.3광년 너머','OpenVision']
   }
 };
-let lang=q.get('lang')==='zh'?'zh':q.get('lang')==='en'?'en':navigator.language.startsWith('zh')?'zh':'en';
+const languageNames={en:'Language',zh:'语言',ja:'言語',ko:'언어',fr:'Langue',it:'Lingua'};
+const supported=l=>Object.prototype.hasOwnProperty.call(copy,l);
+const preferred=(navigator.languages||[navigator.language]).map(v=>v.toLowerCase().split('-')[0]).find(supported);
+let lang=supported(q.get('lang'))?q.get('lang'):(preferred||'en');
 const times=[0,27.417,47.583,55.625,68.625,97.292,109.792,135.792,149.792];
 const pad=n=>String(n).padStart(2,'0');
 const stamp=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
 const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const offset=Number((location.hash.match(/^#t=([0-9.]+)$/)||[])[1]||0);
 let cue=offset>0 && offset<158.95?offset:0;
+function cueCard(){
+ const rime=cue>=68.625 && cue<82.625;
+ intro.classList.toggle('rime',rime);
+ one('#start time').textContent=cue?stamp(cue):'02:39';
+ const jump={en:'Play from here',zh:'从这里播放',ja:'ここから再生',fr:'Voir à partir d’ici',it:'Riproduci da qui',ko:'여기서부터 재생'};
+ one('[data-id="watch"]').textContent=cue?jump[lang]:copy[lang].watch;
+ one('.edition [data-id="edition"]').textContent=rime?copy[lang].names[4]:copy[lang].edition;
+}
 let current=-1, timeout;
 function reveal(k){
  const item=rail.children[k];
@@ -60,7 +103,7 @@ function watch(t){
 }
 times.forEach((t,i)=>{
  const b=document.createElement('button');b.className='chapter';
- b.innerHTML='<span class="shot"><img width="480" height="204" alt="" src="film/scenes/'+(i+1)+'.jpg"><time>'+stamp(t)+'</time></span><span class="name"></span>';
+ b.innerHTML='<span class="shot"><img width="480" height="204" alt="" src="film/scenes/'+(i+1)+'.jpg?v=2"><time>'+stamp(t)+'</time></span><span class="name"></span>';
  b.addEventListener('click',()=>{
   watch(t);
   if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:'start',behavior:motion()});
@@ -69,19 +112,23 @@ times.forEach((t,i)=>{
 });
 function setLanguage(){
  const t=copy[lang],zh=lang==='zh';
- document.documentElement.lang=zh?'zh-CN':'en';
+ document.documentElement.lang=zh?'zh-CN':lang;
  document.title=t.title+' · OpenVision';
  all('[data-id]').forEach(el=>el.textContent=t[el.dataset.id]);
  all('.chapter .name').forEach((el,i)=>el.textContent=t.names[i]);
  ['back','next'].forEach(id=>one('#'+id).setAttribute('aria-label',t[id]));
- one('#locale').textContent=zh?'EN':'中文';
- one('#locale').lang=zh?'en':'zh-CN';
- one('#locale').href='?lang='+(zh?'en':'zh');
- for(const tr of film.textTracks)tr.mode=(!zh && tr.language==='en')?'showing':'disabled';
+ const locale=one('#locale');
+ locale.value=lang;
+ cueCard();
+ locale.hidden=false;
+ locale.setAttribute('aria-label',languageNames[lang]);
+ film.setAttribute('aria-label',t.title);
+ for(const tr of film.textTracks)tr.mode=(!zh && tr.language===lang)?'showing':'disabled';
 }
-one('#locale').addEventListener('click',e=>{
- e.preventDefault();lang=lang==='zh'?'en':'zh';
- history.replaceState(null,'','?lang='+lang+location.hash);
+one('#locale').addEventListener('change',event=>{
+ lang=event.target.value;
+ q.set('lang',lang);
+ history.replaceState(null,'','?'+q.toString()+location.hash);
  setLanguage();
 });
 one('.arrows').hidden=false;
@@ -94,13 +141,14 @@ film.addEventListener('timeupdate',()=>mark(film.currentTime));
 film.addEventListener('error',()=>one('#error').hidden=false);
 film.querySelector('source').addEventListener('error',()=>one('#error').hidden=false);
 film.addEventListener('ended',()=>{
- intro.hidden=false;film.controls=false;cue=0;stage.classList.remove('watching');
+ intro.hidden=false;film.controls=false;cue=0;cueCard();stage.classList.remove('watching');
 });
 if(navigator.clipboard){
  one('#share').hidden=false;
  one('#share').onclick=async()=>{
   const url=new URL(location.pathname,location.origin);
-  if(q.has('lang')||location.search)url.searchParams.set('lang',lang);
+  url.searchParams.set('lang',lang);
+  if(cue)url.hash='t='+cue;
   try{
    await navigator.clipboard.writeText(url.href);
    const label=one('[data-id="share"]');

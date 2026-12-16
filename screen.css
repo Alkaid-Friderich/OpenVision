@@ -86,3 +86,40 @@ footer div{gap:24px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .credit a{display:inline-block;white-space:nowrap}
+#locale{font:inherit;color:inherit;background-color:transparent;border:0;border-bottom:1px solid #425057;padding:7px 2px;cursor:pointer;max-width:116px}
+#locale:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+#locale:hover{color:var(--aqua)}
+#locale option{color:var(--paper);background:#10181d}
+:lang(ko) h1,:lang(ja) h1{letter-spacing:0}
+:lang(ko) article{word-break:keep-all}
+footer{gap:26px}footer div{flex-wrap:wrap;justify-content:flex-end;row-gap:12px}
+@media(max-width:780px){
+ footer{align-items:flex-start;flex-direction:column;gap:16px}
+ footer div{justify-content:flex-start}
+}
+@media(max-width:520px){
+ nav{gap:13px}
+ #locale{max-width:92px}
+ .label small{display:none}
+ .actions{gap:11px}
+ .actions a,.actions button{white-space:nowrap}
+ .actions svg{display:none}
+}
+@media(max-width:419px){
+ :lang(fr) .toolbar{flex-wrap:wrap}
+ :lang(fr) .label{font-size:13px}
+ :lang(fr) .actions{font-size:12px}
+}
+@media(max-width:359px){
+ .project svg{display:none}.logo{font-size:17px}.logo img{width:24px}
+ #locale{max-width:76px}
+ header nav{gap:10px;font-size:12px}
+ .actions{font-size:12px}.label{font-size:14px}
+ :lang(fr) .actions{font-size:11px}
+}
+.intro.rime{background-image:linear-gradient(90deg,#02080c99,#030a0f21 46%,transparent 65%),url("film/rime.jpg")}
+.intro.rime .edition{letter-spacing:.1em}
+@media(max-width:660px){
+ .intro.rime{background-image:linear-gradient(0deg,#03060af2,rgba(4,10,18,.65) 35%,transparent 66%),url("film/rime.jpg");background-position:center,66% center}
+ .intro.rime .edition{letter-spacing:.025em}
+}

@@ -16,24 +16,36 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="iris.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="film/cover.jpg">
-<link rel="stylesheet" href="screen.css">
-<script defer src="theatre.js"></script>
+<link rel="stylesheet" href="screen.css?v=2">
+<script defer src="theatre.js?v=2"></script>
 </head>
 <body>
 <header>
   <a class="logo" href="./" aria-label="OpenVision"><img src="iris.svg" width="42" height="27" alt="">OpenVision</a>
   <nav>
-    <a id="locale" lang="zh-CN" href="?lang=zh">中文</a>
+    <select id="locale" aria-label="Language" hidden>
+      <option value="en" lang="en">English</option>
+      <option value="zh" lang="zh">简体中文</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="ko" lang="ko">한국어</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="it" lang="it">Italiano</option>
+    </select>
+    <noscript><a href="film/here-with-you.mp4?v=2" download>MP4</a></noscript>
     <a class="project" href="https://github.com/Alkaid-Friderich/OpenVision">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </nav>
 </header>
 <main>
  <section class="stage" aria-label="OpenVision">
   <video id="film" playsinline controls preload="none" poster="film/cover.jpg" width="1920" height="816" aria-label="Here, With You · 此刻，与你">
-   <source src="film/here-with-you.mp4" type="video/mp4">
-   <track kind="subtitles" src="film/en.vtt" srclang="en" label="English" default>
-   <track kind="subtitles" src="film/zh.vtt" srclang="zh" label="简体中文">
-   <a href="film/here-with-you.mp4">Play MP4 · 播放影片</a>
+   <source src="film/here-with-you.mp4?v=2" type="video/mp4">
+   <track kind="subtitles" src="film/en.vtt?v=2" srclang="en" label="English" default>
+   <track kind="subtitles" src="film/zh.vtt?v=2" srclang="zh" label="简体中文">
+   <track kind="subtitles" src="film/ja.vtt?v=2" srclang="ja" label="日本語">
+   <track kind="subtitles" src="film/ko.vtt?v=2" srclang="ko" label="한국어">
+   <track kind="subtitles" src="film/fr.vtt?v=2" srclang="fr" label="Français">
+   <track kind="subtitles" src="film/it.vtt?v=2" srclang="it" label="Italiano">
+   <a href="film/here-with-you.mp4?v=2">Play MP4 · 播放影片</a>
   </video>
   <div class="intro" hidden>
    <div class="edition"><span></span><span data-id="edition">A CONCEPT FILM</span></div>
@@ -41,12 +53,12 @@
    <button id="start"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4.5 20 12 7.6 19.5Z"/></svg></span><span data-id="watch">Play film</span><time>02:39</time></button>
   </div>
  </section>
- <p id="error" hidden role="alert"><span data-id="error">Unable to load the player.</span> <a href="film/here-with-you.mp4" data-id="direct">Open MP4</a></p>
+ <p id="error" hidden role="alert"><span data-id="error">Unable to load the player.</span> <a href="film/here-with-you.mp4?v=2" data-id="direct">Open MP4</a></p>
  <div class="toolbar">
   <div class="label"><span data-id="chapters">Chapters</span><small>09</small></div>
   <div class="actions">
    <button id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l6-5M8 8l-3.5 3.5A5 5 0 0 0 12 19l3-3m1-1 3.5-3.5A5 5 0 0 0 12 4L9 7"/></svg><span data-id="share" aria-live="polite">Copy link</span></button>
-   <a id="save" href="film/here-with-you.mp4" download="OpenVision-Here-With-You-HD.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-id="download">Download HD</span></a>
+   <a id="save" href="film/here-with-you.mp4?v=2" download="OpenVision-Here-With-You-HD.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-id="download">Download HD</span></a>
    <div class="arrows" hidden>
     <button id="back" aria-label="Previous chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <button id="next" aria-label="Next chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -62,6 +74,6 @@
 </main>
 <footer>
  <span>OpenVision</span>
- <div><a href="film/en.vtt" download="Here-With-You.en.vtt">English · VTT</a><a href="film/zh.vtt" download="Here-With-You.zh.vtt">简体中文 · VTT</a></div>
+ <div><a href="film/en.vtt?v=2" download="Here-With-You.en.vtt" lang="en">English · VTT</a><a href="film/zh.vtt?v=2" download="Here-With-You.zh.vtt" lang="zh">简体中文 · VTT</a><a href="film/ja.vtt?v=2" download="Here-With-You.ja.vtt" lang="ja">日本語 · VTT</a><a href="film/ko.vtt?v=2" download="Here-With-You.ko.vtt" lang="ko">한국어 · VTT</a><a href="film/fr.vtt?v=2" download="Here-With-You.fr.vtt" lang="fr">Français · VTT</a><a href="film/it.vtt?v=2" download="Here-With-You.it.vtt" lang="it">Italiano · VTT</a></div>
 </footer>
 </body></html>
